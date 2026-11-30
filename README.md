@@ -1,4 +1,4 @@
-# GitHub Repository Chatbot 🤖
+# GitHub Repository Chatbot
 
 Chat with any codebase in plain English. Upload a GitHub repo URL or a ZIP file, and this app indexes the source code with FAISS + OpenAI embeddings, then answers your questions using Retrieval-Augmented Generation (RAG) powered by LangChain.
 
@@ -30,7 +30,7 @@ github-chatbot/
 ## Installation
 
 ```bash
-git clone https://github.com/your-username/github-chatbot.git
+git clone https://github.com/leonce12/github-chatbot.git
 cd github-chatbot
 python -m venv venv
 source venv/bin/activate   # Windows: venv\Scripts\activate
@@ -69,14 +69,9 @@ Then open the URL Streamlit prints (usually `http://localhost:8501`).
    - "What security issues do you see?"
 4. Expand **Sources** under any answer to see which files were used.
 
-## Example Screenshots
+## Screenshots
 
-_Add screenshots of the sidebar (repo input) and the chat interface here once you've run the app locally, e.g.:_
-
-```
-docs/screenshot-sidebar.png
-docs/screenshot-chat.png
-```
+Screenshots have not been added yet. They will be captured from a local run against a public repository.
 
 ## Swapping the LLM Provider
 
@@ -89,20 +84,9 @@ def get_llm(model: str = "gpt-4o-mini", ...) -> ChatOpenAI: ...
 
 Replace these with any other LangChain-compatible chat model or embeddings class (e.g. `ChatAnthropic`, `HuggingFaceEmbeddings`) to switch providers.
 
-## GitHub Deployment
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: GitHub Repository Chatbot"
-git branch -M main
-git remote add origin https://github.com/your-username/github-chatbot.git
-git push -u origin main
-```
-
 ## Streamlit Cloud Deployment
 
-1. Push this repository to GitHub (see above).
+1. Fork or push this repository to your GitHub account.
 2. Go to [share.streamlit.io](https://share.streamlit.io) and sign in.
 3. Click **New app**, select your repo, branch (`main`), and set the main file to `app.py`.
 4. Under **Advanced settings → Secrets**, add:
@@ -121,6 +105,19 @@ git push -u origin main
 - GitPython
 - python-dotenv
 
+## Security considerations
+
+- Source code from the indexed repository is sent to the OpenAI API to create embeddings and answer questions. Do not index private or confidential code unless that is acceptable.
+- Saved FAISS indexes are loaded with `allow_dangerous_deserialization=True`, which unpickles files from disk. Only load indexes this app created on your own machine; never load an index file from someone else.
+- The API key is read from `.env`, which is excluded from version control.
+
+## Limitations and future improvements
+
+- Answers are only as good as the retrieved chunks; questions about the whole architecture of a large repository can miss relevant files.
+- Chat history is short-term and kept in the Streamlit session only.
+- Answer quality has not been formally evaluated.
+- Possible additions: a local embedding model option, incremental re-indexing when a repository changes, and an index format that avoids pickle.
+
 ## License
 
-MIT — use freely for learning, portfolios, or production.
+MIT
